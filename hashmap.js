@@ -55,4 +55,7 @@ class HashMap {
     this.#length--;
     return boolean;
   }
+  length() {
+    return this.#length;
+  }
 }
