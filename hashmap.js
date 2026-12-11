@@ -62,4 +62,13 @@ class HashMap {
     this.#hashTable = [];
     this.instantiate();
   }
+  keys() {
+    const arrayOfKeys = [];
+    for (let i = 0; i < this.#capacity; i++) {
+      const bucket = this.#hashTable[i];
+      if (!bucket) continue;
+      bucket.keys(arrayOfKeys);
+    }
+    return arrayOfKeys;
+  }
 }
