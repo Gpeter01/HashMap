@@ -27,4 +27,13 @@ class HashMap {
     bucket.append(key, value);
     this.#length++;
   }
+  get(key) {
+    if (this.#hashTable.length === 0) this.instantiate();
+    const index = this.hash(key);
+    let bucket = this.#hashTable[index];
+    if (!bucket) return undefined;
+    const value = bucket.get(key);
+    if (!value) return undefined;
+    return value;
+  }
 }
