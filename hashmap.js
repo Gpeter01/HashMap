@@ -36,4 +36,13 @@ class HashMap {
     if (!value) return undefined;
     return value;
   }
+  has(key) {
+    if (this.#hashTable.length === 0) this.instantiate();
+    const index = this.hash(key);
+    let bucket = this.#hashTable[index];
+    if (!bucket) return false;
+    const boolean = bucket.contains(key);
+    if (!boolean) return false;
+    return boolean;
+  }
 }
