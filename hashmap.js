@@ -71,4 +71,13 @@ class HashMap {
     }
     return arrayOfKeys;
   }
+  values() {
+    const arrayOfValues = [];
+    for (let i = 0; i < this.#capacity; i++) {
+      const bucket = this.#hashTable[i];
+      if (!bucket) continue;
+      bucket.values(arrayOfValues);
+    }
+    return arrayOfValues;
+  }
 }
