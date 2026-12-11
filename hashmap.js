@@ -45,4 +45,14 @@ class HashMap {
     if (!boolean) return false;
     return boolean;
   }
+  remove(key) {
+    if (this.#hashTable.length === 0) this.instantiate();
+    const index = this.hash(key);
+    let bucket = this.#hashTable[index];
+    if (!bucket) return false;
+    const boolean = bucket.remove(key);
+    if (!boolean) return false;
+    this.#length--;
+    return boolean;
+  }
 }
