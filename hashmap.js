@@ -19,4 +19,12 @@ class HashMap {
     }
     return hashCode;
   }
+  set(key, value) {
+    if (this.#hashTable.length === 0) this.instantiate();
+    const index = this.hash(key);
+    let bucket = this.#hashTable[index];
+    if (!bucket) bucket = new LinkedList();
+    bucket.append(key, value);
+    this.#length++;
+  }
 }
