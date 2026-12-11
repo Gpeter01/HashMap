@@ -58,4 +58,8 @@ class HashMap {
   length() {
     return this.#length;
   }
+  clear() {
+    this.#hashTable = [];
+    this.instantiate();
+  }
 }
