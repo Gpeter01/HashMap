@@ -22,37 +22,30 @@ class HashMap {
   set(key, value) {
     if (this.#hashTable.length === 0) this.#instantiate();
     const index = this.#hash(key);
-    let bucket = this.#hashTable[index];
-    if (!bucket) bucket = new LinkedList();
-    bucket.append(key, value);
+    if (!this.#hashTable[index]) this.#hashTable[index] = new LinkedList();
+    this.#hashTable[index].append(key, value);
     this.#length++;
   }
   get(key) {
     if (this.#hashTable.length === 0) return undefined;
     const index = this.#hash(key);
-    let bucket = this.#hashTable[index];
-    if (!bucket) return undefined;
-    const value = bucket.get(key);
-    if (!value) return undefined;
+    if (!this.#hashTable[index]) return undefined;
+    const value = this.#hashTable[index].get(key);
     return value;
   }
   has(key) {
     if (this.#hashTable.length === 0) return false;
     const index = this.#hash(key);
-    let bucket = this.#hashTable[index];
-    if (!bucket) return false;
-    const boolean = bucket.contains(key);
-    if (!boolean) return false;
+    if (!this.#hashTable[index]) return false;
+    const boolean = this.#hashTable[index].contains(key);
     return boolean;
   }
   remove(key) {
     if (this.#hashTable.length === 0) return false;
     const index = this.#hash(key);
-    let bucket = this.#hashTable[index];
-    if (!bucket) return false;
-    const boolean = bucket.remove(key);
-    if (!boolean) return false;
-    this.#length--;
+    if (!this.#hashTable[index]) return false;
+    const boolean = this.#hashTable[index].remove(key);
+    if (boolean) this.#length--;
     return boolean;
   }
   length() {
@@ -66,9 +59,8 @@ class HashMap {
     if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
     const arrayOfKeys = [];
     for (let i = 0; i < this.#capacity; i++) {
-      const bucket = this.#hashTable[i];
-      if (!bucket) continue;
-      bucket.keys(arrayOfKeys);
+      if (!this.#hashTable[i]) continue;
+      this.#hashTable[i].keys(arrayOfKeys);
     }
     return arrayOfKeys;
   }
@@ -76,9 +68,8 @@ class HashMap {
     if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
     const arrayOfValues = [];
     for (let i = 0; i < this.#capacity; i++) {
-      const bucket = this.#hashTable[i];
-      if (!bucket) continue;
-      bucket.values(arrayOfValues);
+      if (!this.#hashTable[i]) continue;
+      this.#hashTable[i].values(arrayOfValues);
     }
     return arrayOfValues;
   }
@@ -86,9 +77,8 @@ class HashMap {
     if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
     const arrayOfEntries = [];
     for (let i = 0; i < this.#capacity; i++) {
-      const bucket = this.#hashTable[i];
-      if (!bucket) continue;
-      bucket.entries(arrayOfEntries);
+      if (!this.#hashTable[i]) continue;
+      this.#hashTable[i].entries(arrayOfEntries);
     }
     return arrayOfEntries;
   }
