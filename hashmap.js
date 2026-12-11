@@ -1,4 +1,5 @@
 import { LinkedList } from './linkedlist.js'
+export { HashMap }
 
 class HashMap {
   #hashTable = []
