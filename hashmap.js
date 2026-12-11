@@ -80,4 +80,13 @@ class HashMap {
     }
     return arrayOfValues;
   }
+  entries() {
+    const arrayOfEntries = [];
+    for (let i = 0; i < this.#capacity; i++) {
+      const bucket = this.#hashTable[i];
+      if (!bucket) continue;
+      bucket.entries(arrayOfEntries);
+    }
+    return arrayOfEntries;
+  }
 }
