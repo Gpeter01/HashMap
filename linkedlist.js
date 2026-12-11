@@ -39,6 +39,17 @@ class LinkedList {
     }
     return recursiveCheck(this.#firstNode);
   }
+  updateKey(key, value) {
+    function recursiveCheck(currentNode) {
+      if (!currentNode) return;
+      if (currentNode.key === key) {
+        currentNode.value = value;
+        return;
+      };
+      recursiveCheck(currentNode.next);
+    }
+    return recursiveCheck(this.#firstNode);
+  }
   remove(key) {
     if (this.#firstNode.key === key) {
       this.#firstNode = this.#firstNode.next;

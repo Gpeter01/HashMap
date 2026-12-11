@@ -1,5 +1,4 @@
 import { LinkedList } from './linkedlist.js'
-export { HashMap }
 
 class HashMap {
   #hashTable = []
@@ -24,6 +23,10 @@ class HashMap {
     if (this.#hashTable.length === 0) this.#instantiate();
     const index = this.#hash(key);
     if (!this.#hashTable[index]) this.#hashTable[index] = new LinkedList();
+    if (this.#hashTable[index].contains(key)) {
+      this.#hashTable[index].updateKey(key, value);
+      return;
+    }
     this.#hashTable[index].append(key, value);
     this.#length++;
   }
