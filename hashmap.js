@@ -96,7 +96,6 @@ class HashMap {
     return arrayOfValues;
   }
   entries() {
-    console.log(this.#hashTable);
     if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
     const arrayOfEntries = [];
     for (let i = 0; i < this.#capacity; i++) {
