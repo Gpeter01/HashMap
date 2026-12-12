@@ -13,43 +13,50 @@ class Node {
 class LinkedList {
   #firstNode = null;
   #lastNode = null;  
+  #listSize = 0;
   
   append(key, value) {
     if (!this.#firstNode) {
       this.#firstNode = new Node(key, value);
-      this.#lastNode = this.#firstNode;    
+      this.#lastNode = this.#firstNode;
+      this.#listSize++; 
       return;
     }
     const currentNode = new Node(key, value);
-    [this.#lastNode.next, this.#lastNode] = [currentNode, currentNode];  
+    [this.#lastNode.next, this.#lastNode] = [currentNode, currentNode];
+    this.#listSize++;
   }
   contains(key) {
-    function recursiveCheck(currentNode) {
+    let currentNode = this.#firstNode;
+    for (let i = 0; i < this.#listSize; i++) {
       if (!currentNode) return false;
       if (currentNode.key === key) return true;
-      return recursiveCheck(currentNode.next);
+      currentNode = currentNode.next;
     }
-    return recursiveCheck(this.#firstNode);
   }
   get(key) {
-    function recursiveCheck(currentNode) {
+    let currentNode = this.#firstNode;
+    for (let i = 0; i < this.#listSize; i++) {
       if (!currentNode) return undefined;
       if (currentNode.key === key) return currentNode.value;
-      recursiveCheck(currentNode.next);
+      currentNode = currentNode.next;
     }
-    return recursiveCheck(this.#firstNode);
+  }
+  size() {
+    return this.#listSize;
   }
   updateKey(key, value) {
-    function recursiveCheck(currentNode) {
+    let currentNode = this.#firstNode;
+    for (let i = 0; i < this.#listSize; i++) {
       if (!currentNode) return;
       if (currentNode.key === key) {
         currentNode.value = value;
         return;
       };
-      recursiveCheck(currentNode.next);
+      currentNode = currentNode.next
     }
-    return recursiveCheck(this.#firstNode);
   }
+  // The remove method is left recursive because it easier to reason about this way, at least in practically speaking
   remove(key) {
     if (this.#firstNode.key === key) {
       this.#firstNode = this.#firstNode.next;
@@ -66,27 +73,27 @@ class LinkedList {
     return recursiveCheck(this.#firstNode);
   }
   keys(array = []) {
-    function recursiveCheck(currentNode) {
+    let currentNode = this.#firstNode;
+    for (let i = 0; i < this.#listSize; i++) {
       if (!currentNode) return;
       array.push(currentNode.key);
-      return recursiveCheck(currentNode.next);
+      currentNode = currentNode.next;
     }
-    return recursiveCheck(this.#firstNode);
   }
   values(array = []) {
-    function recursiveCheck(currentNode) {
+    let currentNode = this.#firstNode;
+    for (let i = 0; i < this.#listSize; i++) {
       if (!currentNode) return;
       array.push(currentNode.value);
-      return recursiveCheck(currentNode.next);
+      currentNode = currentNode.next;
     }
-    return recursiveCheck(this.#firstNode);
   }
   entries(array = []) {
-    function recursiveCheck(currentNode) {
+    let currentNode = this.#firstNode;
+    for (let i = 0; i < this.#listSize; i++) {
       if (!currentNode) return;
       array.push([currentNode.key, currentNode.value]);
-      return recursiveCheck(currentNode.next);
+      currentNode = currentNode.next;
     }
-    return recursiveCheck(this.#firstNode);
   }
 }
