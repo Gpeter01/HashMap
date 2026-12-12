@@ -30,11 +30,9 @@ class HashMap {
     }
   }
   #checkinWithLoadFactor() {
-    if (this.#length <= (this.#capacity * this.#loadFactor)) return;
-    this.#refit();
+    if (this.#length > (this.#capacity * this.#loadFactor)) this.#refit();
   }
   #refill(key, value) {
-    if (this.#hashTable.length === 0) this.#instantiate();
     const index = this.#hash(key);
     if (!this.#hashTable[index]) this.#hashTable[index] = new LinkedList();
     this.#hashTable[index].append(key, value);
@@ -78,7 +76,6 @@ class HashMap {
   }
   clear() {
     this.#hashTable = [];
-    this.#instantiate();
   }
   keys() {
     if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
