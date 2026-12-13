@@ -28,7 +28,7 @@ class LinkedList {
   }
   contains(key) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i < this.#listSize; i++) {
+    for (let i = 0; i <= this.#listSize; i++) {
       if (!currentNode) return false;
       if (currentNode.key === key) return true;
       currentNode = currentNode.next;
@@ -36,7 +36,7 @@ class LinkedList {
   }
   get(key) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i < this.#listSize; i++) {
+    for (let i = 0; i <= this.#listSize; i++) {
       if (!currentNode) return undefined;
       if (currentNode.key === key) return currentNode.value;
       currentNode = currentNode.next;
@@ -47,7 +47,7 @@ class LinkedList {
   }
   updateKey(key, value) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i < this.#listSize; i++) {
+    for (let i = 0; i <= this.#listSize; i++) {
       if (!currentNode) return;
       if (currentNode.key === key) {
         currentNode.value = value;
@@ -56,7 +56,7 @@ class LinkedList {
       currentNode = currentNode.next
     }
   }
-  // The remove method is left recursive because it easier to reason about this way, at least in practically speaking
+  // The remove method is left recursive because it is easier for me to reason about this way right now, practically speaking
   remove(key) {
     if (this.#firstNode.key === key) {
       this.#firstNode = this.#firstNode.next;
@@ -74,7 +74,7 @@ class LinkedList {
   }
   keys(array = []) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i < this.#listSize; i++) {
+    for (let i = 0; i <= this.#listSize; i++) {
       if (!currentNode) return;
       array.push(currentNode.key);
       currentNode = currentNode.next;
@@ -82,7 +82,7 @@ class LinkedList {
   }
   values(array = []) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i < this.#listSize; i++) {
+    for (let i = 0; i <= this.#listSize; i++) {
       if (!currentNode) return;
       array.push(currentNode.value);
       currentNode = currentNode.next;
@@ -90,7 +90,7 @@ class LinkedList {
   }
   entries(array = []) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i < this.#listSize; i++) {
+    for (let i = 0; i <= this.#listSize; i++) {
       if (!currentNode) return;
       array.push([currentNode.key, currentNode.value]);
       currentNode = currentNode.next;
