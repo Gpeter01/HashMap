@@ -76,6 +76,7 @@ class HashMap {
   }
   clear() {
     this.#hashTable = [];
+    this.#length = 0; 
   }
   keys() {
     if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
