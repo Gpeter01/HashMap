@@ -13,42 +13,35 @@ class Node {
 class LinkedList {
   #firstNode = null;
   #lastNode = null;  
-  #listSize = 0;
   
   append(key, value) {
     if (!this.#firstNode) {
       this.#firstNode = new Node(key, value);
       this.#lastNode = this.#firstNode;
-      this.#listSize++; 
       return;
     }
     const currentNode = new Node(key, value);
     [this.#lastNode.next, this.#lastNode] = [currentNode, currentNode];
-    this.#listSize++;
   }
   contains(key) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i <= this.#listSize; i++) {
-      if (!currentNode) return false;
+    while (currentNode) {
       if (currentNode.key === key) return true;
       currentNode = currentNode.next;
     }
+    return false;
   }
   get(key) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i <= this.#listSize; i++) {
-      if (!currentNode) return undefined;
+    while(currentNode) {
       if (currentNode.key === key) return currentNode.value;
       currentNode = currentNode.next;
     }
-  }
-  size() {
-    return this.#listSize;
+    return undefined;
   }
   updateKey(key, value) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i <= this.#listSize; i++) {
-      if (!currentNode) return;
+    while (currentNode) {
       if (currentNode.key === key) {
         currentNode.value = value;
         return;
@@ -56,42 +49,43 @@ class LinkedList {
       currentNode = currentNode.next
     }
   }
-  // The remove method is left recursive because it is easier for me to reason about this way right now, practically speaking
   remove(key) {
+    if (!this.#firstNode) return false;
+    
     if (this.#firstNode.key === key) {
       this.#firstNode = this.#firstNode.next;
+      if (!this.#firstNode) this.#lastNode = null;
       return true;
     }
-    function recursiveCheck(currentNode) {
-      if (!currentNode) return false;
+    
+    let currentNode = this.#firstNode;
+    while (currentNode.next) {
       if (currentNode.next.key === key) {
         currentNode.next = currentNode.next.next;
+        if (!currentNode.next) this.#lastNode = currentNode;
         return true;
-      } 
-      return recursiveCheck(currentNode.next);
+      }
+      currentNode = currentNode.next;
     }
-    return recursiveCheck(this.#firstNode);
+    return false;
   }
   keys(array = []) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i <= this.#listSize; i++) {
-      if (!currentNode) return;
+    while (currentNode) {
       array.push(currentNode.key);
       currentNode = currentNode.next;
     }
   }
   values(array = []) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i <= this.#listSize; i++) {
-      if (!currentNode) return;
+    while(currentNode) {
       array.push(currentNode.value);
       currentNode = currentNode.next;
     }
   }
   entries(array = []) {
     let currentNode = this.#firstNode;
-    for (let i = 0; i <= this.#listSize; i++) {
-      if (!currentNode) return;
+    while (currentNode) {
       array.push([currentNode.key, currentNode.value]);
       currentNode = currentNode.next;
     }
