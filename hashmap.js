@@ -79,7 +79,7 @@ class HashMap {
     this.#length = 0; 
   }
   keys() {
-    if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
+    if (this.#hashTable.length === 0) return [];
     const arrayOfKeys = [];
     for (let i = 0; i < this.#capacity; i++) {
       if (!this.#hashTable[i]) continue;
@@ -88,7 +88,7 @@ class HashMap {
     return arrayOfKeys;
   }
   values() {
-    if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
+    if (this.#hashTable.length === 0) return [];
     const arrayOfValues = [];
     for (let i = 0; i < this.#capacity; i++) {
       if (!this.#hashTable[i]) continue;
@@ -97,7 +97,7 @@ class HashMap {
     return arrayOfValues;
   }
   entries() {
-    if (this.#hashTable.length === 0) throw new Error('Add a key-value pair');
+    if (this.#hashTable.length === 0) return [];
     const arrayOfEntries = [];
     for (let i = 0; i < this.#capacity; i++) {
       if (!this.#hashTable[i]) continue;
